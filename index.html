@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitMagra · Recuperar tu energía después de una cesárea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6efe6;          /* oat / crema cálida */
+    --bg-2:#efe5d7;
+    --ink:#2c2622;         /* tinta cálida */
+    --ink-soft:#5e554c;
+    --clay:#b9624a;        /* terracota / acento principal */
+    --clay-deep:#9a4d39;
+    --sage:#7a8a6f;        /* verde salvia secundario */
+    --gold:#c79a45;        /* premium */
+    --card:#fffaf3;
+    --line:#e2d4c2;
+    --shadow:0 18px 40px -22px rgba(64,44,30,.45);
+    --shadow-soft:0 8px 24px -16px rgba(64,44,30,.4);
+    --serif:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;
+    --sans:'Mulish','Avenir Next','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(120% 80% at 80% -10%, #fbf4ea 0%, rgba(251,244,234,0) 55%);
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--clay);font-weight:700}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---- Top bar ---- */
+  .bar{position:sticky;top:0;z-index:40;backdrop-filter:blur(8px);
+    background:rgba(246,239,230,.82);border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.01em}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--clay);box-shadow:0 0 0 4px rgba(185,98,74,.18)}
+  .bar-cta{font-family:var(--sans);font-size:.82rem;font-weight:700;color:#fff;background:var(--clay);
+    padding:8px 16px;border-radius:999px;text-decoration:none;transition:background .25s}
+  .bar-cta:hover{background:var(--clay-deep)}
+
+  /* ---- Hero ---- */
+  .hero{padding:74px 0 38px;position:relative;overflow:hidden}
+  .hero .for{font-size:.8rem;color:var(--ink-soft);letter-spacing:.04em;margin-top:8px}
+  .hero h1{font-size:clamp(2.3rem,6.4vw,3.9rem);margin:18px 0 0;max-width:14ch}
+  .hero h1 em{font-style:italic;color:var(--clay-deep)}
+  .hero .sub{font-size:clamp(1.05rem,2.4vw,1.28rem);color:var(--ink-soft);margin-top:20px;max-width:46ch}
+  .hero .leaf{position:absolute;right:-40px;top:30px;width:230px;height:230px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, rgba(122,138,111,.28), rgba(122,138,111,0) 70%);filter:blur(2px)}
+  @media(max-width:640px){.hero .leaf{display:none}}
+
+  /* ---- Section scaffolding ---- */
+  section{padding:46px 0}
+  .kicker{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .kicker .num{font-family:var(--serif);font-style:italic;color:var(--sage);font-size:1.2rem}
+  h2{font-size:clamp(1.6rem,4.3vw,2.4rem);max-width:20ch}
+  .lead{font-size:1.06rem;color:var(--ink-soft);margin-top:14px;max-width:54ch}
+
+  /* welcome card */
+  .welcome{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 28px;box-shadow:var(--shadow-soft)}
+  .welcome p{font-size:1.12rem;color:var(--ink);line-height:1.62}
+  .welcome .sig{margin-top:18px;font-family:var(--serif);font-style:italic;color:var(--clay-deep);font-size:1.05rem}
+
+  /* ---- Niveles stepper ---- */
+  .levels{display:grid;gap:14px;margin-top:26px}
+  .lvl{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sage);
+    border-radius:16px;padding:18px 20px;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .lvl:hover{transform:translateX(4px);box-shadow:var(--shadow-soft)}
+  .lvl .tag{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);font-weight:700}
+  .lvl h3{font-size:1.28rem;margin-top:6px}
+  .lvl .more{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s ease,opacity .4s ease,margin .4s ease}
+  .lvl.open{border-left-color:var(--clay)}
+  .lvl.open .more{max-height:160px;opacity:1;margin-top:10px}
+  .lvl .more p{color:var(--ink-soft);font-size:.98rem}
+  .lvl .hint{font-size:.72rem;color:var(--clay);margin-top:10px;font-weight:600;opacity:.8}
+  .lvl.open .hint{display:none}
+
+  /* ---- Exams grid ---- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:var(--shadow-soft)}
+  .ex .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(185,98,74,.1);margin-bottom:12px}
+  .ex .ic svg{width:22px;height:22px;stroke:var(--clay);fill:none;stroke-width:1.7}
+  .ex h3{font-size:1.12rem}
+  .ex p{font-size:.93rem;color:var(--ink-soft);margin-top:7px}
+  .ex .src{font-size:.72rem;color:var(--sage);margin-top:10px;font-weight:600;letter-spacing:.02em}
+
+  /* stat */
+  .stat{margin-top:28px;background:linear-gradient(135deg,#fff8ee,#f3e7d4);border:1px solid var(--line);
+    border-radius:22px;padding:34px 28px;text-align:center;box-shadow:var(--shadow-soft)}
+  .stat .big{font-family:var(--serif);font-size:clamp(3rem,12vw,5.2rem);font-weight:600;color:var(--clay-deep);line-height:1}
+  .stat .cap{font-size:1.02rem;color:var(--ink-soft);margin-top:10px;max-width:42ch;margin-inline:auto}
+  .stat .src{font-size:.74rem;color:var(--sage);margin-top:8px;font-weight:600}
+
+  .note{margin-top:20px;background:rgba(122,138,111,.1);border:1px dashed var(--sage);border-radius:14px;
+    padding:14px 18px;font-size:.92rem;color:var(--ink-soft)}
+  .note b{color:var(--ink)}
+
+  /* ---- Breathing ---- */
+  .breathe{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:32px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:var(--shadow-soft)}
+  .orb{width:140px;height:140px;border-radius:50%;margin:8px 0 6px;
+    background:radial-gradient(circle at 38% 35%,#cfe0c2,#7a8a6f);box-shadow:0 12px 30px -10px rgba(122,138,111,.6);
+    display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:1.05rem;
+    transform:scale(.72);transition:transform .2s}
+  .orb.run{animation:br 10s ease-in-out infinite}
+  @keyframes br{0%{transform:scale(.72)}40%{transform:scale(1.05)}50%{transform:scale(1.05)}90%{transform:scale(.72)}100%{transform:scale(.72)}}
+  .breathe .lbl{font-size:.95rem;color:var(--ink-soft);min-height:1.4em}
+  .breathe button{margin-top:16px;font-family:var(--sans);font-weight:700;font-size:.85rem;border:none;cursor:pointer;
+    background:var(--sage);color:#fff;padding:10px 22px;border-radius:999px;transition:background .25s}
+  .breathe button:hover{background:#697a5f}
+
+  /* ---- Accordions ---- */
+  .acc{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .acc-h{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;cursor:pointer}
+  .acc-h h3{font-size:1.1rem}
+  .acc-h .n{font-family:var(--serif);font-style:italic;color:var(--clay);font-size:1.1rem;min-width:1.4em}
+  .acc-h .chev{transition:transform .3s;color:var(--clay);font-size:1.3rem;line-height:1}
+  .acc.open .acc-h .chev{transform:rotate(45deg)}
+  .acc-body{max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .35s ease}
+  .acc.open .acc-body{max-height:340px;opacity:1}
+  .acc-inner{padding:0 20px 20px;display:grid;gap:10px}
+  .row{display:flex;gap:10px;font-size:.95rem;color:var(--ink-soft)}
+  .row .k{font-weight:700;color:var(--sage);min-width:118px}
+  @media(max-width:520px){.row{flex-direction:column;gap:2px}.row .k{min-width:auto}}
+
+  .alarm{margin-top:22px;background:rgba(185,98,74,.08);border:1px solid rgba(185,98,74,.35);border-radius:18px;padding:22px 22px}
+  .alarm h3{color:var(--clay-deep);font-size:1.15rem;display:flex;align-items:center;gap:10px}
+  .alarm ul{margin:12px 0 0;padding-left:18px;color:var(--ink-soft);font-size:.95rem}
+  .alarm li{margin:5px 0}
+  .alarm .rule{margin-top:12px;font-family:var(--serif);font-style:italic;color:var(--clay-deep)}
+
+  /* ---- Recibes / Detrás ---- */
+  .two{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:26px}
+  @media(max-width:740px){.two{grid-template-columns:1fr}}
+  .recibe{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow-soft)}
+  .recibe h3{font-size:1.25rem;margin-bottom:14px}
+  .recibe ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .recibe li{display:flex;gap:11px;font-size:.97rem;color:var(--ink)}
+  .recibe li svg{width:20px;height:20px;flex:0 0 20px;stroke:var(--sage);fill:none;stroke-width:2;margin-top:2px}
+  .behind{background:linear-gradient(160deg,#322a23,#221c17);color:#f2e7d6;border-radius:22px;padding:28px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .behind::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 80% 0,rgba(199,154,69,.22),transparent 60%)}
+  .behind .lab{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;position:relative}
+  .behind h3{font-size:1.25rem;margin:8px 0 16px;color:#fff;position:relative}
+  .behind ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;position:relative}
+  .behind li{display:flex;gap:10px;font-size:.93rem;color:#e7dbc8}
+  .behind li b{color:var(--gold);font-weight:700}
+
+  /* ---- Filosofía quote ---- */
+  .quote{margin-top:18px;padding:44px 30px;text-align:center}
+  .quote p{font-family:var(--serif);font-size:clamp(1.3rem,3.6vw,1.85rem);line-height:1.4;color:var(--ink);max-width:24ch;margin:0 auto;font-style:italic}
+  .quote .mark{font-family:var(--serif);font-size:3rem;color:var(--clay);line-height:0;opacity:.5}
+  .quote .by{margin-top:18px;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);font-weight:700}
+
+  /* ---- CTA ---- */
+  .cta{margin-top:12px;background:linear-gradient(150deg,var(--clay),var(--clay-deep));color:#fff;border-radius:26px;
+    padding:46px 30px;text-align:center;box-shadow:var(--shadow)}
+  .cta h2{color:#fff;font-size:clamp(1.6rem,4.6vw,2.3rem);margin:0 auto;max-width:18ch}
+  .cta p{color:#ffe9e0;margin-top:12px;font-size:1.02rem}
+  .cta a{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:#fff;color:var(--clay-deep);
+    font-family:var(--sans);font-weight:800;font-size:1rem;text-decoration:none;padding:15px 30px;border-radius:999px;
+    box-shadow:0 12px 26px -12px rgba(0,0,0,.5);transition:transform .2s}
+  .cta a:hover{transform:translateY(-3px)}
+  .cta a svg{width:22px;height:22px;fill:#25D366}
+  .cta .url{margin-top:16px;font-size:.9rem;color:#ffe9e0}
+  .cta .url a{all:unset;color:#fff;font-weight:700;text-decoration:underline;cursor:pointer}
+
+  /* ---- Footer ---- */
+  footer{padding:40px 0 56px;text-align:center;color:var(--ink-soft)}
+  footer .refs{font-size:.76rem;color:var(--sage);max-width:60ch;margin:0 auto 16px;line-height:1.7}
+  footer .refs b{color:var(--ink-soft)}
+  footer .fb{font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:600}
+  footer .meta{font-size:.8rem;margin-top:6px}
+  footer .meta a{color:var(--clay);text-decoration:none;font-weight:700}
+
+  @media print{
+    .bar,.bar-cta,.breathe button,.lvl .hint{display:none!important}
+    body{background:#fff}
+    .reveal{opacity:1!important;transform:none!important}
+    .acc-body,.lvl .more{max-height:none!important;opacity:1!important}
+    .acc.open .acc-h .chev,.acc-h .chev{display:none}
+    section{padding:22px 0;break-inside:avoid}
+    .behind{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>FitMagra Systems</div>
+    <a class="bar-cta" href="https://wa.me/573165754416" target="_blank" rel="noopener">Hablar con Mauro</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="leaf"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">Acompañamiento posparto · FitMagra</p>
+    <h1 class="reveal">Recuperar tu energía después de una <em>cesárea</em></h1>
+    <p class="sub reveal">Una guía para volver a sentirte tú misma — sin exigirte de más, a tu ritmo, y con alguien a tu lado en cada paso.</p>
+    <p class="for reveal">Preparada para ti, Ximena — para tu primer mes de proceso.</p>
+  </div>
+</header>
+
+<!-- BIENVENIDA -->
+<section>
+  <div class="wrap">
+    <div class="welcome reveal">
+      <p>Ximena, volver al trabajo mientras tu cuerpo todavía se está recuperando no es poca cosa. Llegar agotada a casa <b>no es falta de actitud ni de disciplina</b>: es un cuerpo pidiendo que lo acompañen bien mientras se readapta.</p>
+      <p style="margin-top:14px">Eso es justo lo que vamos a hacer aquí — juntos, con calma, y entendiendo antes de exigir.</p>
+      <p class="sig">— Mauro · FitMagra Systems</p>
+    </div>
+  </div>
+</section>
+
+<!-- NIVELES -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal"><span class="num">01</span><span class="eyebrow">Lo primero que quiero que entiendas</span></div>
+    <h2 class="reveal">No es que empieces de cero. Es que el terreno cambió.</h2>
+    <p class="lead reveal">Toca cada idea para verla completa.</p>
+
+    <div class="levels">
+      <div class="lvl reveal" data-lvl>
+        <span class="tag">Nivel 1</span>
+        <h3>Ya sabes entrenar. Un posparto no se entrena igual.</h3>
+        <div class="more"><p>Tienes historia con el entrenamiento: constancia, técnica y resultados que ya conociste. Pero un embarazo y una cesárea cambian el cuerpo por dentro — el centro, los tejidos, el sistema hormonal. Lo que antes te funcionaba hoy necesita otra puerta de entrada.</p></div>
+        <p class="hint">Toca para ver más →</p>
+      </div>
+      <div class="lvl reveal" data-lvl>
+        <span class="tag">Nivel 2</span>
+        <h3>Quizás tu cuerpo todavía se está readaptando.</h3>
+        <div class="more"><p>Después de una cesárea, hay tejidos sanando, reservas que se vaciaron y un sistema entero recalibrándose. Es un proceso real, con tiempos reales.</p></div>
+        <p class="hint">Toca para ver más →</p>
+      </div>
+      <div class="lvl reveal" data-lvl>
+        <span class="tag">Nivel 3</span>
+        <h3>Y por eso, antes de exigirte, primero medimos.</h3>
+        <div class="more"><p>No vamos a adivinar de dónde sale el cansancio. Vamos a mirarlo. Cuando sabemos desde dónde partes, cada paso que damos tiene sentido.</p></div>
+        <p class="hint">Toca para ver más →</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMENES -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal"><span class="num">02</span><span class="eyebrow">Por eso primero medimos</span></div>
+    <h2 class="reveal">El cansancio casi nunca tiene una sola causa.</h2>
+    <p class="lead reveal">Con un par de exámenes sencillos, sabremos exactamente desde dónde empezamos. Si aparece algo, lo encontramos a tiempo. Si todo sale bien, entrenamos con vía libre.</p>
+
+    <div class="grid">
+      <div class="ex reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v6m0 0a5 5 0 1 0 5 5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Ferritina + hemograma</h3>
+        <p>Tus reservas de hierro suelen quedar bajas tras el parto. Es una de las razones más frecuentes de cansancio profundo.</p>
+        <p class="src">Base: investigación sobre fatiga posparto (Corwin, Cheng)</p>
+      </div>
+      <div class="ex reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 4c-2 0-3.2 1.4-3.2 3 0 2.2 3.2 4 3.2 4s3.2-1.8 3.2-4c0-1.6-1.2-3-3.2-3z"/><path d="M7 13c0 3 2.2 5.5 5 5.5s5-2.5 5-5.5"/></svg></div>
+        <h3>Tiroides (TSH)</h3>
+        <p>La tiroides puede alterarse en los meses posteriores al parto y afectar directamente tu energía y tu ánimo.</p>
+        <p class="src">Base: guías de tiroiditis posparto (Stagnaro-Green)</p>
+      </div>
+      <div class="ex reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg></div>
+        <h3>Vitamina D</h3>
+        <p>Entre la recuperación en casa y el clima de Bogotá, suele estar baja. Influye más de lo que crees en energía y estado de ánimo.</p>
+        <p class="src">Base: fisiología de la vitamina D (Holick)</p>
+      </div>
+      <div class="ex reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/><circle cx="18" cy="17" r="2"/></svg></div>
+        <h3>B12 y folato</h3>
+        <p>Son piezas clave para que tus células produzcan energía. Cuando faltan, el cuerpo lo siente.</p>
+        <p class="src">Marcadores de energía celular</p>
+      </div>
+    </div>
+
+    <div class="stat reveal">
+      <div class="big"><span data-count="10">0</span>%</div>
+      <p class="cap">Hasta <b>1 de cada 10 mujeres</b> desarrolla una alteración de la tiroides en los meses posteriores al parto. Es más común de lo que parece — y, sobre todo, es manejable.</p>
+      <p class="src">Stagnaro-Green · tiroiditis posparto</p>
+    </div>
+
+    <div class="note reveal"><b>Una nota honesta:</b> si en este momento hay lactancia activa, tu alimentación y tu gasto de energía se ajustan de forma individual. No asumimos nada — lo adaptamos a ti.</div>
+  </div>
+</section>
+
+<!-- MOVIMIENTO -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal"><span class="num">03</span><span class="eyebrow">Tu primer mes de movimiento</span></div>
+    <h2 class="reveal">No buscamos exigirte. Buscamos reconectar tu centro.</h2>
+    <p class="lead reveal">Respiración, suelo pélvico y abdomen profundo, trabajando juntos. Cuando tu centro vuelve a sostenerte, la energía deja de fugarse en el día a día.</p>
+
+    <div class="breathe reveal">
+      <div class="orb" id="orb">Respira</div>
+      <p class="lbl" id="brl">Tómate 30 segundos. Vamos a empezar por lo más simple.</p>
+      <button id="brbtn">Respira conmigo</button>
+    </div>
+
+    <!-- Ejercicios -->
+    <div class="acc reveal" data-acc>
+      <div class="acc-h"><span class="n">1</span><h3>Respiración diafragmática</h3><span class="chev">+</span></div>
+      <div class="acc-body"><div class="acc-inner">
+        <div class="row"><span class="k">Para qué</span><span>Reconecta el diafragma con el suelo pélvico. Es la base de todo lo demás.</span></div>
+        <div class="row"><span class="k">Cómo se siente</span><span>Las costillas se abren al inhalar; el abdomen y el suelo pélvico se sueltan, no se aprietan.</span></div>
+        <div class="row"><span class="k">Error común</span><span>Subir los hombros o respirar solo con el pecho. La respiración baja, hacia las costillas.</span></div>
+      </div></div>
+    </div>
+
+    <div class="acc reveal" data-acc>
+      <div class="acc-h"><span class="n">2</span><h3>Activación de suelo pélvico</h3><span class="chev">+</span></div>
+      <div class="acc-body"><div class="acc-inner">
+        <div class="row"><span class="k">Para qué</span><span>Recupera el soporte de la base, que sostiene postura, continencia y energía.</span></div>
+        <div class="row"><span class="k">Cómo se siente</span><span>Una activación suave al exhalar, que sube; al inhalar, suelta. No es "apretar con fuerza".</span></div>
+        <div class="row"><span class="k">Importante</span><span>No es igual para todas. Si sientes tensión o molestia, lo evaluamos antes — a veces el suelo pélvico necesita soltar, no apretar más.</span></div>
+      </div></div>
+    </div>
+
+    <div class="acc reveal" data-acc>
+      <div class="acc-h"><span class="n">3</span><h3>Báscula pélvica</h3><span class="chev">+</span></div>
+      <div class="acc-body"><div class="acc-inner">
+        <div class="row"><span class="k">Para qué</span><span>Despierta el abdomen profundo y devuelve movilidad suave a la zona lumbar.</span></div>
+        <div class="row"><span class="k">Cómo se siente</span><span>Acostada, inclinas la pelvis llevando el ombligo hacia el suelo, sin tensar glúteos.</span></div>
+        <div class="row"><span class="k">Error común</span><span>Hacerlo con prisa. El movimiento es pequeño y controlado.</span></div>
+      </div></div>
+    </div>
+
+    <div class="acc reveal" data-acc>
+      <div class="acc-h"><span class="n">4</span><h3>Deslizamiento de talón</h3><span class="chev">+</span></div>
+      <div class="acc-body"><div class="acc-inner">
+        <div class="row"><span class="k">Para qué</span><span>Enseña al abdomen profundo a sostener el centro mientras la pierna se mueve.</span></div>
+        <div class="row"><span class="k">Cómo se siente</span><span>El talón se desliza alejándose; el abdomen mantiene la zona estable y plana.</span></div>
+        <div class="row"><span class="k">Error común</span><span>Que el abdomen se abombe o la espalda se arquee. Si pasa, reduce el rango.</span></div>
+      </div></div>
+    </div>
+
+    <div class="acc reveal" data-acc>
+      <div class="acc-h"><span class="n">5</span><h3>Dead bug modificado</h3><span class="chev">+</span></div>
+      <div class="acc-body"><div class="acc-inner">
+        <div class="row"><span class="k">Para qué</span><span>Coordina respiración, centro y extremidades — control real, sin impacto.</span></div>
+        <div class="row"><span class="k">Cómo se siente</span><span>Bajas un brazo o una pierna mientras el centro permanece firme y la espalda en contacto con el suelo.</span></div>
+        <div class="row"><span class="k">Error común</span><span>Aguantar la respiración. Exhala en el esfuerzo.</span></div>
+      </div></div>
+    </div>
+
+    <div class="acc reveal" data-acc>
+      <div class="acc-h"><span class="n">6</span><h3>Bird-dog</h3><span class="chev">+</span></div>
+      <div class="acc-body"><div class="acc-inner">
+        <div class="row"><span class="k">Para qué</span><span>Integra estabilidad y postura en cuadrupedia. Prepara el cuerpo para lo que viene.</span></div>
+        <div class="row"><span class="k">Cómo se siente</span><span>Extiendes brazo y pierna opuestos sin que la cadera o el tronco roten.</span></div>
+        <div class="row"><span class="k">Error común</span><span>Buscar altura. Importa la línea estable, no qué tan alto llegas.</span></div>
+      </div></div>
+    </div>
+
+    <div class="alarm reveal">
+      <h3>✦ Un proceso clínicamente acompañado</h3>
+      <p style="color:var(--ink-soft);margin-top:6px;font-size:.95rem">Tu recuperación no la trabajo en solitario ni a ciegas. Integro la dimensión clínica dentro del entrenamiento: leo tus exámenes, interpreto cómo responde tu cuerpo y construyo cada fase en coordinación con tu equipo médico.</p>
+      <p style="color:var(--ink-soft);margin-top:12px;font-size:.95rem">Mi formación —maestría en Actividad Física y Salud y más de una década acompañando procesos de cambio corporal de todo tipo— me permite trabajar justo donde muchos entrenadores se detienen: en el punto donde la fisiología, la recuperación posquirúrgica y el entrenamiento se cruzan.</p>
+      <p class="rule">No competimos contra tu cuerpo. Lo entendemos, lo medimos y lo acompañamos.</p>
+      <p style="color:var(--ink-soft);margin-top:14px;font-size:.88rem">En la práctica, eso significa observar juntos cómo evolucionan tu centro, tu suelo pélvico y tu cicatriz, y ajustar el plan en consecuencia. Cada fase tiene un orden y lo respetamos — con tu médico siempre dentro del proceso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECIBES + DETRAS -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal"><span class="num">04</span><span class="eyebrow">Cómo trabajaríamos juntos</span></div>
+    <h2 class="reveal">Un proceso pensado para ti, no un plan genérico.</h2>
+
+    <div class="two">
+      <div class="recibe reveal">
+        <h3>Lo que recibes</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Entrenamiento adaptado a tu energía real, semana a semana.</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ajustes según cómo responde tu cuerpo, no según una tabla fija.</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Nutrición construida alrededor de tus horarios reales de trabajo.</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Adaptaciones si existe lactancia.</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Acompañamiento presencial: no tienes que adivinar si lo estás haciendo bien.</li>
+        </ul>
+      </div>
+      <div class="behind reveal">
+        <p class="lab">Detrás de escena</p>
+        <h3>El motor que sostiene tu proceso</h3>
+        <ul>
+          <li><b>·</b> Cálculo metabólico multiecuación</li>
+          <li><b>·</b> Biofeedback semanal</li>
+          <li><b>·</b> Ajustes progresivos de carga</li>
+          <li><b>·</b> Control de adherencia</li>
+          <li><b>·</b> Personalización nutricional</li>
+          <li><b>·</b> Seguimiento clínico del proceso</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILOSOFIA -->
+<section>
+  <div class="wrap">
+    <div class="quote reveal">
+      <div class="mark">“</div>
+      <p>Mi objetivo no es que hagas más. Es que hagas lo correcto.</p>
+      <p class="by">La forma en que trabajo</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>¿Empezamos cuando estés lista, Ximena?</h2>
+      <p>Sin prisa. Cuando quieras dar el primer paso, escríbeme y lo conversamos.</p>
+      <a href="https://wa.me/573165754416" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.04c-.24.68-1.42 1.32-1.95 1.36-.5.05-.96.23-3.23-.67-2.72-1.07-4.45-3.86-4.59-4.04-.13-.18-1.1-1.46-1.1-2.79 0-1.32.69-1.97.94-2.24.24-.27.53-.34.71-.34.18 0 .35 0 .51.01.16.01.38-.06.6.46.24.56.79 1.94.86 2.08.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.43.12.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.22.6-.13.24.09 1.55.73 1.81.86.27.14.45.2.51.31.07.11.07.63-.17 1.31z"/></svg>
+        Escribirle a Mauro por WhatsApp
+      </a>
+      <p class="url"><a href="https://fit-magra-kijp.vercel.app/" target="_blank" rel="noopener">fit-magra-kijp.vercel.app</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="refs"><b>Fundamento científico:</b> fatiga posparto (Corwin · Cheng) · tiroiditis posparto (Stagnaro-Green) · vitamina D (Holick) · omega-3 e inflamación (Calder) · suelo pélvico (Bø) · diástasis abdominal (Benjamin) · ejercicio posparto (ACOG · CSEP).</p>
+    <p class="fb"><span style="color:var(--clay)">●</span> FitMagra Systems</p>
+    <p class="meta">Acompañamiento basado en evidencia · Bogotá</p>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i,4)*60)+'ms';io.observe(el)});
+
+  // Niveles
+  document.querySelectorAll('[data-lvl]').forEach(l=>l.addEventListener('click',()=>l.classList.toggle('open')));
+
+  // Accordions
+  document.querySelectorAll('[data-acc]').forEach(a=>{
+    a.querySelector('.acc-h').addEventListener('click',()=>a.classList.toggle('open'));
+  });
+
+  // Count up
+  const cEl=document.querySelector('[data-count]');
+  if(cEl){
+    const target=+cEl.dataset.count;
+    const co=new IntersectionObserver((es)=>{es.forEach(e=>{
+      if(e.isIntersecting){let n=0;const step=()=>{n++;cEl.textContent=n;if(n<target)setTimeout(step,90)};step();co.unobserve(e.target)}
+    })},{threshold:.5});
+    co.observe(cEl);
+  }
+
+  // Breathing guide
+  const orb=document.getElementById('orb'),brl=document.getElementById('brl'),btn=document.getElementById('brbtn');
+  let running=false,cycle=null;
+  btn.addEventListener('click',()=>{
+    running=!running;
+    if(running){
+      orb.classList.add('run');btn.textContent='Pausar';
+      const run=()=>{orb.textContent='Inhala';brl.textContent='Inhala suave por la nariz… 4 segundos.';
+        setTimeout(()=>{if(running){orb.textContent='Exhala';brl.textContent='Exhala lento por la boca… 6 segundos.'}},4000)};
+      run();cycle=setInterval(run,10000);
+    }else{
+      orb.classList.remove('run');btn.textContent='Respira conmigo';orb.textContent='Respira';
+      brl.textContent='Cuando quieras, retomamos.';clearInterval(cycle);
+    }
+  });
+</script>
+</body>
+</html>
